@@ -13,7 +13,7 @@
 # ========= Copyright 2023-2026 @ CAMEL-AI.org. All Rights Reserved. =========
 import json
 import os
-from typing import Any, ClassVar, Dict, Optional, Type, Union
+from typing import Any, ClassVar
 
 from camel.models.aihubmix_model import AihubMixModel
 from camel.models.aiml_model import AIMLModel
@@ -32,6 +32,7 @@ from camel.models.crynux_model import CrynuxModel
 from camel.models.deepseek_model import DeepSeekModel
 from camel.models.function_gemma_model import FunctionGemmaModel
 from camel.models.gemini_model import GeminiModel
+from camel.models.genmagic_model import GenMagicModel
 from camel.models.groq_model import GroqModel
 from camel.models.internlm_model import InternLMModel
 from camel.models.litellm_model import LiteLLMModel
@@ -76,7 +77,7 @@ class ModelFactory:
     """
 
     _MODEL_PLATFORM_TO_CLASS_MAP: ClassVar[
-        Dict[ModelPlatformType, Type[BaseModelBackend]]
+        dict[ModelPlatformType, type[BaseModelBackend]]
     ] = {
         ModelPlatformType.OLLAMA: OllamaModel,
         ModelPlatformType.VLLM: VLLMModel,
@@ -123,22 +124,23 @@ class ModelFactory:
         ModelPlatformType.CRYNUX: CrynuxModel,
         ModelPlatformType.AIHUBMIX: AihubMixModel,
         ModelPlatformType.AVIAN: AvianModel,
+        ModelPlatformType.GENMAGIC: GenMagicModel,
         ModelPlatformType.FUNCTION_GEMMA: FunctionGemmaModel,
         ModelPlatformType.XAI: XAIModel,
     }
 
     @staticmethod
     def create(
-        model_platform: Union[ModelPlatformType, str],
-        model_type: Union[ModelType, str, UnifiedModelType],
-        model_config_dict: Optional[Dict] = None,
-        token_counter: Optional[BaseTokenCounter] = None,
-        api_key: Optional[str] = None,
-        url: Optional[str] = None,
-        timeout: Optional[float] = None,
+        model_platform: ModelPlatformType | str,
+        model_type: ModelType | str | UnifiedModelType,
+        model_config_dict: dict | None = None,
+        token_counter: BaseTokenCounter | None = None,
+        api_key: str | None = None,
+        url: str | None = None,
+        timeout: float | None = None,
         max_retries: int = 3,
-        client: Optional[Any] = None,
-        async_client: Optional[Any] = None,
+        client: Any | None = None,
+        async_client: Any | None = None,
         **kwargs,
     ) -> BaseModelBackend:
         r"""Creates an instance of `BaseModelBackend` of the specified type.
@@ -205,7 +207,7 @@ class ModelFactory:
                 # If not in ModelType, create a UnifiedModelType
                 model_type = UnifiedModelType(model_type)
 
-        model_class: Optional[Type[BaseModelBackend]] = None
+        model_class: type[BaseModelBackend] | None = None
         model_type = UnifiedModelType(model_type)
 
         model_class = ModelFactory._MODEL_PLATFORM_TO_CLASS_MAP.get(
@@ -273,7 +275,7 @@ class ModelFactory:
             raise KeyError(f"Invalid model platform: {model_platform_str}")
 
     @classmethod
-    def __load_yaml(cls, filepath: str) -> Dict:
+    def __load_yaml(cls, filepath: str) -> dict:
         import yaml
 
         r"""Loads and parses a YAML file into a dictionary.
@@ -290,7 +292,7 @@ class ModelFactory:
         return config
 
     @classmethod
-    def __load_json(cls, filepath: str) -> Dict:
+    def __load_json(cls, filepath: str) -> dict:
         r"""Loads and parses a JSON file into a dictionary.
 
         Args:

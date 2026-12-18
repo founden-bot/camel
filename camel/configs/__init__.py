@@ -29,6 +29,7 @@ from .function_gemma_config import (
     FunctionGemmaConfig,
 )
 from .gemini_config import Gemini_API_PARAMS, GeminiConfig
+from .genmagic_config import GENMAGIC_API_PARAMS, GenMagicConfig
 from .groq_config import GROQ_API_PARAMS, GroqConfig
 from .internlm_config import INTERNLM_API_PARAMS, InternLMConfig
 from .litellm_config import LITELLM_API_PARAMS, LiteLLMConfig
@@ -79,6 +80,7 @@ __all__ = [
     'CRYNUX_API_PARAMS',
     'DEEPSEEK_API_PARAMS',
     'FUNCTION_GEMMA_API_PARAMS',
+    'GENMAGIC_API_PARAMS',
     'GROQ_API_PARAMS',
     'INTERNLM_API_PARAMS',
     'LITELLM_API_PARAMS',
@@ -127,6 +129,7 @@ __all__ = [
     'FunctionGemmaConfig',
     'GeminiConfig',
     'Gemini_API_PARAMS',
+    'GenMagicConfig',
     'GroqConfig',
     'InternLMConfig',
     'LMStudioConfig',

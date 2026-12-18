@@ -565,6 +565,12 @@ class ModelType(UnifiedModelType, Enum):
     AVIAN_GLM_5 = "z-ai/glm-5"
     AVIAN_MINIMAX_M2_5 = "minimax/minimax-m2.5"
 
+    # GenMagic models
+    GENMAGIC_GEMMA_4_31B_FREE = "google/gemma-4-31b-it:free"
+    GENMAGIC_CLAUDE_SONNET_5_5 = "anthropic/claude-sonnet-5.5"
+    GENMAGIC_GPT_6_3_ASTRA = "openai/gpt-6.3-astra"
+    GENMAGIC_GEMINI_4_NEON = "google/gemini-4-neon"
+
     # AtlasCloud models
     ATLASCLOUD_GPT_OSS_120B = "openai/gpt-oss-120b"
     ATLASCLOUD_GLM_4_7 = "zai-org/glm-4.7"
@@ -630,6 +636,7 @@ class ModelType(UnifiedModelType, Enum):
                 self.is_azure_openai,
                 self.is_novita,
                 self.is_avian,
+                self.is_genmagic,
                 self.is_xai,
             ]
         )
@@ -1277,13 +1284,27 @@ class ModelType(UnifiedModelType, Enum):
         }
 
     @property
+    def is_genmagic(self) -> bool:
+        r"""Returns whether this type of models is served by GenMagic."""
+        return self in {
+            ModelType.GENMAGIC_GEMMA_4_31B_FREE,
+            ModelType.GENMAGIC_CLAUDE_SONNET_5_5,
+            ModelType.GENMAGIC_GPT_6_3_ASTRA,
+            ModelType.GENMAGIC_GEMINI_4_NEON,
+        }
+
+    @property
     def is_avian(self) -> bool:
         r"""Returns whether this type of models is served by Avian."""
         return self in {
             ModelType.AVIAN_DEEPSEEK_V3_2,
             ModelType.AVIAN_KIMI_K2_5,
             ModelType.AVIAN_GLM_5,
+            ModelType.GENMAGIC_GEMMA_4_31B_FREE,
             ModelType.AVIAN_MINIMAX_M2_5,
+            ModelType.GENMAGIC_CLAUDE_SONNET_5_5,
+            ModelType.GENMAGIC_GPT_6_3_ASTRA,
+            ModelType.GENMAGIC_GEMINI_4_NEON,
         }
 
     @property
@@ -1852,9 +1873,7 @@ class EmbeddingModelType(Enum):
             EmbeddingModelType.JINA_CLIP_V2,
         }:
             return 1024
-        elif self is EmbeddingModelType.TEXT_EMBEDDING_ADA_2:
-            return 1536
-        elif self is EmbeddingModelType.TEXT_EMBEDDING_3_SMALL:
+        elif self is EmbeddingModelType.TEXT_EMBEDDING_ADA_2 or self is EmbeddingModelType.TEXT_EMBEDDING_3_SMALL:
             return 1536
         elif self is EmbeddingModelType.TEXT_EMBEDDING_3_LARGE:
             return 3072
@@ -2018,6 +2037,7 @@ class ModelPlatformType(Enum):
     CEREBRAS = "cerebras"
     FUNCTION_GEMMA = "function-gemma"
     AVIAN = "avian"
+    GENMAGIC = "genmagic"
     ATLASCLOUD = "atlascloud"
     XAI = "xai"
 
@@ -2227,6 +2247,11 @@ class ModelPlatformType(Enum):
     def is_avian(self) -> bool:
         r"""Returns whether this platform is Avian."""
         return self is ModelPlatformType.AVIAN
+
+    @property
+    def is_genmagic(self) -> bool:
+        r"""Returns whether this platform is GenMagic."""
+        return self is ModelPlatformType.GENMAGIC
 
     @property
     def is_atlascloud(self) -> bool:

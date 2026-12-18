@@ -14,7 +14,7 @@
 import logging
 from enum import Enum
 from threading import Lock
-from typing import TYPE_CHECKING, ClassVar, Dict, Union, cast
+from typing import TYPE_CHECKING, ClassVar, Union, cast
 
 if TYPE_CHECKING:
     from camel.types import ModelType
@@ -31,7 +31,7 @@ class UnifiedModelType(str):
         value (Union[ModelType, str]): The value of the model type.
     """
 
-    _cache: ClassVar[Dict[str, "UnifiedModelType"]] = {}
+    _cache: ClassVar[dict[str, "UnifiedModelType"]] = {}
     _lock: ClassVar[Lock] = Lock()
     _token_limit_warning_emitted: ClassVar[bool] = False
 
@@ -129,6 +129,11 @@ class UnifiedModelType(str):
     @property
     def is_avian(self) -> bool:
         r"""Returns whether the model is an Avian served model."""
+        return True
+
+    @property
+    def is_genmagic(self) -> bool:
+        r"""Returns whether the model is a GenMagic served model."""
         return True
 
     @property

@@ -30,6 +30,7 @@ from .deepseek_model import DeepSeekModel
 from .fish_audio_model import FishAudioModel
 from .function_gemma_model import FunctionGemmaModel
 from .gemini_model import GeminiModel
+from .genmagic_model import GenMagicModel
 from .groq_model import GroqModel
 from .internlm_model import InternLMModel
 from .litellm_model import LiteLLMModel
@@ -87,6 +88,7 @@ __all__ = [
     'FishAudioModel',
     'FunctionGemmaModel',
     'GeminiModel',
+    'GenMagicModel',
     'GroqModel',
     'InternLMModel',
     'LMStudioModel',
