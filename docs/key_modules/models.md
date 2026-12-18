@@ -67,6 +67,7 @@ CAMEL supports a wide range of models, including [OpenAI’s GPT series](https:/
 | **CometAPI**     | [supported models](https://api.cometapi.com/pricing) |
 | **Nebius**       | [supported models](https://tokenfactory.nebius.com/model-catalog.md) |
 | **OpenRouter**   | [supported models](https://openrouter.ai/models) |
+| **GenMagic**     | [supported models](https://genmagic.co/models) (OpenAI-compatible) |
 | **OrcaRouter**   | [supported models](https://www.orcarouter.ai/models) |
 | **PPIO**         | [supported models](https://ppio.com/model-api/console) |
 | **LiteLLM**      | [supported models](https://docs.litellm.ai/docs/providers) |
@@ -429,6 +430,40 @@ Integrate your favorite models into CAMEL-AI with straightforward Python calls. 
 
   **Available Models:** View the full list of models available through OpenRouter at [openrouter.ai/models](https://openrouter.ai/models).
 
+  </Tab>
+
+  <Tab title="GenMagic">
+  Access 450+ text, vision, image, and video models through [GenMagic](https://genmagic.co/developers)'s OpenAI-compatible API on a single pay-as-you-go balance (including free-tier models):
+
+  **Setup:** Get an API key at [genmagic.co/get-api-key](https://genmagic.co/get-api-key) and set it as an environment variable:
+  ```bash
+  export GENMAGIC_API_KEY="your-api-key-here"
+  ```
+
+  ```python
+  import os
+  from camel.agents import ChatAgent
+  from camel.models import ModelFactory
+  from camel.types import ModelPlatformType
+
+  model = ModelFactory.create(
+      model_platform=ModelPlatformType.OPENAI_COMPATIBLE_MODEL,
+      model_type="openai/gpt-6.3-astra",  # or a free-tier model like "google/gemma-4-31b-it:free"
+      url="https://genmagic.co/api/v1",
+      api_key=os.getenv("GENMAGIC_API_KEY"),
+      model_config_dict={"temperature": 0.2},
+  )
+
+  agent = ChatAgent(
+      system_message="You are a helpful assistant.",
+      model=model,
+  )
+
+  response = agent.step("Say hi to CAMEL AI community.")
+  print(response.msgs[0].content)
+  ```
+
+  **Available Models:** Browse the live catalog at [genmagic.co/models](https://genmagic.co/models) or query `GET https://genmagic.co/api/v1/models?category=text`.
   </Tab>
 
   <Tab title="Groq">
